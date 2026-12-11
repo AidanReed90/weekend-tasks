@@ -4,7 +4,7 @@
    Strategy: network-first for everything (fresh version whenever online, bypassing
    the HTTP cache), falling back to the cached copy when offline.
    Bump CACHE on each release so installed copies pick the update up. */
-var CACHE = "weekend-tasks-publish-v3.1.0";
+var CACHE = "weekend-tasks-publish-v3.2.0";
 var INDEX = "./index.html";
 var ASSETS = ["./", INDEX, "./sw.js"];
 

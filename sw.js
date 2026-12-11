@@ -1,10 +1,10 @@
-/* Service worker for the StarWolf Tasks app (GitHub Pages friendly).
+/* Service worker for the StarWolf app (GitHub Pages friendly).
    All paths are relative to this file, so it works at the site root or under a
    repo subpath such as https://<user>.github.io/<repo>/.
    Strategy: network-first for everything (fresh version whenever online, bypassing
    the HTTP cache), falling back to the cached copy when offline.
    Bump CACHE on each release so installed copies pick the update up. */
-var CACHE = "weekend-tasks-publish-v3.4.0";
+var CACHE = "weekend-tasks-publish-v3.5.0";
 var INDEX = "./index.html";
 var ASSETS = ["./", INDEX, "./sw.js"];
 

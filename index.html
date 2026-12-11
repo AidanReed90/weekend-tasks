@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StarWolf Tasks</title>
-<meta name="app-version" content="3.3.0-starwolf">
+<meta name="app-version" content="3.4.0-starwolf">
 <meta name="theme-color" content="#0f1720">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Weekend to-do list and week schedule. Your tasks and plans are saved on this device only.">
@@ -526,7 +526,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "3.3.0-starwolf";
+  var APP_VERSION = "3.4.0-starwolf";
   var KEY = "weekendTasks:v3", KEY_V2 = "weekendTasks:v2", KEY_PREFS = "weekendTasks:prefs";
   var DAYNAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -881,7 +881,7 @@
       c.appendChild(el("span", "w", shortDay(iso)));
       c.appendChild(el("span", "dd", String(parseInt(iso.slice(8), 10))));
       if (state.tasks.some(function (tk) { return tk.due === iso && !tk.done; })) {
-        var dot = el("span", "dot"); dot.title = "Task due"; c.appendChild(dot);
+        var dot = el("span", "dot"); dot.title = "Quest due"; c.appendChild(dot);
       }
       if (iso === today) c.appendChild(el("span", "istoday"));
       c.addEventListener("click", function () { goTo(iso, 0); });
@@ -899,7 +899,7 @@
   function taskForm(d) {
     var editing = formMode && formMode !== "new" ? findTask(formMode) : null;
     var f = el("form", "taskform"); f.id = "taskForm"; f.autocomplete = "off"; f.noValidate = true;
-    f.appendChild(el("h3", null, editing ? "Edit task" : "New task"));
+    f.appendChild(el("h3", null, editing ? "Edit quest" : "New quest"));
 
     var title = el("input"); title.type = "text"; title.id = "taskTitle"; title.maxLength = 200;
     title.placeholder = "What needs doing?"; title.required = true;
@@ -931,7 +931,7 @@
     var rb = el("div", "row-btns");
     var cancel = el("button", "btn small", "Cancel"); cancel.type = "button";
     cancel.addEventListener("click", function () { formMode = null; render(); });
-    var ok = el("button", "btn small primary", editing ? "Save changes" : "Add task"); ok.type = "submit";
+    var ok = el("button", "btn small primary", editing ? "Save quest" : "Add quest"); ok.type = "submit";
     rb.appendChild(cancel); rb.appendChild(ok);
     f.appendChild(rb);
 
@@ -946,7 +946,7 @@
       } else {
         state.tasks.push({ id: uid(), title: t, due: dv, status: sel.value, notes: notes.value.trim(), done: false, tags: chosen.slice(), priority: cleanPrio(psel.value) });
       }
-      var msg = editing ? "Task updated" : "Task added";
+      var msg = editing ? "Quest updated" : "Quest added";
       formMode = null; save(); render();
       toast(dv && dv !== viewIso ? msg + " · due " + shortDay(dv) + " " + longDate(dv) : msg);
     });
@@ -986,18 +986,18 @@
 
     var act = el("div", "t-actions");
     var ed = el("button", "linkbtn", "Edit"); ed.type = "button";
-    ed.setAttribute("aria-label", "Edit task: " + task.title);
+    ed.setAttribute("aria-label", "Edit quest: " + task.title);
     ed.addEventListener("click", function () {
       formMode = task.id; editingItem = null; render();
       var f = $("taskForm"); if (f) f.scrollIntoView({ block: "nearest" });
     });
     var del = el("button", "linkbtn danger", "Delete"); del.type = "button";
-    del.setAttribute("aria-label", "Delete task: " + task.title);
+    del.setAttribute("aria-label", "Delete quest: " + task.title);
     del.addEventListener("click", function () {
-      if (!confirm("Delete task \"" + task.title + "\"?")) return;
+      if (!confirm("Delete quest \"" + task.title + "\"?")) return;
       state.tasks = state.tasks.filter(function (x) { return x.id !== task.id; });
       if (formMode === task.id) formMode = null;
-      save(); render(); toast("Task deleted");
+      save(); render(); toast("Quest deleted");
     });
     act.appendChild(ed); act.appendChild(del);
     card.appendChild(act);
@@ -1030,12 +1030,12 @@
     var det = el("details", "backlog"); det.id = "backlog"; det.open = backlogOpen;
     var sum = el("summary");
     sum.appendChild(el("span", "bl-title", "Backlog"));
-    var badge = el("span", "bl-badge", String(list.length)); badge.setAttribute("aria-label", plural(list.length, "overdue task"));
+    var badge = el("span", "bl-badge", String(list.length)); badge.setAttribute("aria-label", plural(list.length, "overdue quest"));
     sum.appendChild(badge);
     var all = el("button", "bl-all", "Move all to today"); all.type = "button"; all.id = "backlogAll";
     all.addEventListener("click", function (e) {
       e.preventDefault(); e.stopPropagation();
-      if (!confirm("Move all " + plural(list.length, "backlog task") + " to today?")) return;
+      if (!confirm("Move all " + plural(list.length, "backlog quest") + " to today?")) return;
       moveToToday(list); toast("Moved to today");
     });
     sum.appendChild(all);
@@ -1049,7 +1049,7 @@
       chk.addEventListener("click", function () { t.done = true; save(); render(); toast("Marked done"); });
       row.appendChild(chk);
       var main = el("button", "bl-main"); main.type = "button";
-      main.setAttribute("aria-label", "Edit task: " + t.title);
+      main.setAttribute("aria-label", "Edit quest: " + t.title);
       var tt = el("span", "bl-title-text");
       var pe = prioEl(t.priority); if (pe) tt.appendChild(pe);
       tt.appendChild(document.createTextNode(t.title));
@@ -1093,10 +1093,10 @@
     var inWeekOther = state.tasks.filter(function (t) { return t.due && t.due !== d && t.due >= week[0] && t.due <= week[6] && matches(t); }).sort(byDue);
 
     var sh = el("div", "section-head");
-    var h = el("h2", null, "Tasks ");
+    var h = el("h2", null, "Quests ");
     h.appendChild(el("span", "count", "· " + combined.length + " for " + shortDay(d)));
     sh.appendChild(h);
-    var addBtn = el("button", "btn primary addtask", "+ Add task"); addBtn.type = "button"; addBtn.id = "addTaskBtn";
+    var addBtn = el("button", "btn primary addtask", "+ Add quest"); addBtn.type = "button"; addBtn.id = "addTaskBtn";
     addBtn.addEventListener("click", function () {
       formMode = formMode === "new" ? null : "new"; editingItem = null; render();
     });
@@ -1107,7 +1107,7 @@
     else if (formMode) formMode = null;
 
     if (!combined.length) {
-      sec.appendChild(el("div", "empty-msg", filter.length ? "No tasks match this tag filter." : state.tasks.length ? "No tasks for this day." : "No tasks yet. Tap “+ Add task” to create one."));
+      sec.appendChild(el("div", "empty-msg", filter.length ? "No quests match this tag filter." : state.tasks.length ? "No quests for this day." : "No quests yet. Tap “+ Add quest” to create one."));
     }
     combined.forEach(function (t) {
       sec.appendChild(taskCard(t, { badge: t.due ? (d === today ? "Due today" : "Due " + shortDay(d)) : "Ongoing" }));
@@ -1115,7 +1115,7 @@
 
     if (later.length) {
       var det = el("details", "later"); det.open = laterOpen;
-      det.appendChild(el("summary", null, "Later · " + plural(later.length, "task") + " due outside this week"));
+      det.appendChild(el("summary", null, "Later · " + plural(later.length, "quest") + " due outside this week"));
       var body = el("div", "later-body");
       sortItems(later).forEach(function (t) { body.appendChild(taskCard(t)); });
       det.appendChild(body);
@@ -1133,18 +1133,18 @@
     var ps = el("section", "block");
     var sched = daySchedule(d);
     var items = dayItems(d);
-    var ph = el("h2", null, "Planned items ");
+    var ph = el("h2", null, "Side Quests ");
     var doneCount = sched.items.filter(function (x) { return x.done; }).length;
-    ph.appendChild(el("span", "count", "· " + (sched.items.length ? doneCount + "/" + sched.items.length + " done" : "— add items —") + " · " + dayStatus(sched)));
+    ph.appendChild(el("span", "count", "· " + (sched.items.length ? doneCount + "/" + sched.items.length + " done" : "— add side quests —") + " · " + dayStatus(sched)));
     ps.appendChild(ph);
 
     if (!items.length) {
-      ps.appendChild(el("div", "empty-msg", filter.length && sched.items.length ? "No planned items match this tag filter." : "— add items —"));
+      ps.appendChild(el("div", "empty-msg", filter.length && sched.items.length ? "No side quests match this tag filter." : "— add side quests —"));
     } else {
       var ul = el("ul", "plan");
       items.forEach(function (it) { ul.appendChild(itemRow(it, sched)); });
       ps.appendChild(ul);
-      ps.appendChild(el("p", "plan-hint", "Tap an item to edit it, the box to check it off. Done items sink to the bottom; higher priority floats up."));
+      ps.appendChild(el("p", "plan-hint", "Tap a side quest to edit it, the box to check it off. Done side quests sink to the bottom; higher priority floats up."));
     }
     ps.appendChild(addForm(d, sched));
     root.appendChild(ps);
@@ -1156,7 +1156,7 @@
     if (editingItem === it.id) {
       li.className = "editing";
       var inp = el("input", "p-edit"); inp.type = "text"; inp.value = it.text; inp.id = "itemEdit"; inp.maxLength = 200;
-      inp.setAttribute("aria-label", "Edit planned item");
+      inp.setAttribute("aria-label", "Edit side quest");
       li.appendChild(inp);
       var pr = el("div", "pickrow");
       var w1 = el("div"); w1.appendChild(el("span", "lab", "Priority"));
@@ -1170,7 +1170,7 @@
       rb.appendChild(cancel); rb.appendChild(ok); li.appendChild(rb);
       var commit = function () {
         var v = inp.value.trim();
-        if (!v) { inp.focus(); toast("Item text can't be empty"); return; }
+        if (!v) { inp.focus(); toast("Side quest text can't be empty"); return; }
         it.text = v; it.priority = cleanPrio(ps.value); it.tags = chosen.slice();
         editingItem = null; save(); render();
       };
@@ -1202,7 +1202,7 @@
     del.addEventListener("click", function () {
       sched.items = sched.items.filter(function (x) { return x.id !== it.id; });
       if (editingItem === it.id) editingItem = null;
-      save(); render(); toast("Item deleted");
+      save(); render(); toast("Side quest deleted");
     });
     li.appendChild(del);
     return li;
@@ -1211,8 +1211,8 @@
   function addForm(d, sched) {
     var box = el("form", "addform"); box.autocomplete = "off";
     var row = el("div", "addrow");
-    var add = el("input"); add.type = "text"; add.id = "addInput"; add.maxLength = 200; add.placeholder = "Add a planned item for " + shortDay(d) + "…";
-    add.setAttribute("aria-label", "New planned item for " + dayName(d));
+    var add = el("input"); add.type = "text"; add.id = "addInput"; add.maxLength = 200; add.placeholder = "Add a side quest for " + shortDay(d) + "…";
+    add.setAttribute("aria-label", "New side quest for " + dayName(d));
     add.enterKeyHint = "done"; add.value = itemDraft.text;
     add.addEventListener("input", function () { itemDraft.text = add.value; });
     var ab = el("button", "btn primary", "Add"); ab.type = "submit";
@@ -1259,7 +1259,7 @@
       var hiDay = tasks.concat(items).some(function (x) { return !x.done && x.priority === 3; });
       var card = el("button", "daycard" + (iso === today ? " today" : "") + (hiDay ? " hi" : "")); card.type = "button";
       card.dataset.day = iso;
-      card.setAttribute("aria-label", "Open " + dayName(iso) + " " + longDate(iso) + ": " + plural(tasks.length, "task") + ", " + plural(items.length, "planned item") + (isOverdueDay(iso) ? ", has overdue tasks" : ""));
+      card.setAttribute("aria-label", "Open " + dayName(iso) + " " + longDate(iso) + ": " + plural(tasks.length, "quest") + ", " + plural(items.length, "side quest") + (isOverdueDay(iso) ? ", has overdue quests" : ""));
       var head = el("span", "dc-head");
       var dn = el("span", "dc-day", shortDay(iso) + " " + longDate(iso, false));
       if (iso === today) dn.appendChild(el("span", "todaytag", "Today"));
@@ -1267,18 +1267,18 @@
       if (overdue) dn.appendChild(el("span", "dc-over", "Overdue"));
       if (overdue) card.classList.add("overdue");
       head.appendChild(dn);
-      head.appendChild(el("span", "dc-count", plural(tasks.length, "task") + " · " + plural(items.length, "item")));
+      head.appendChild(el("span", "dc-count", plural(tasks.length, "quest") + " · " + plural(items.length, "side quest")));
       card.appendChild(head);
-      tasks.forEach(function (t) { card.appendChild(lineEl("Task", t, t.title)); });
-      items.forEach(function (x) { card.appendChild(lineEl("Plan", x, x.text)); });
+      tasks.forEach(function (t) { card.appendChild(lineEl("Quest", t, t.title)); });
+      items.forEach(function (x) { card.appendChild(lineEl("Side quest", x, x.text)); });
       if (!tasks.length && !items.length) card.appendChild(el("span", "dc-empty", filter.length ? "Nothing matches the filter." : "Nothing planned. Tap to add."));
       card.addEventListener("click", function () { view = "day"; prefs.view = "day"; savePrefs(); goTo(iso, 0); });
       root.appendChild(card);
     });
     var og = ongoingTasks();
     if (og.length) {
-      var c = el("div", "daycard dc-static"); c.setAttribute("role", "group"); c.setAttribute("aria-label", "Tasks with no due date");
-      var head = el("span", "dc-head"); head.appendChild(el("span", "dc-day", "No due date")); head.appendChild(el("span", "dc-count", plural(og.length, "task")));
+      var c = el("div", "daycard dc-static"); c.setAttribute("role", "group"); c.setAttribute("aria-label", "Quests with no due date");
+      var head = el("span", "dc-head"); head.appendChild(el("span", "dc-day", "No due date")); head.appendChild(el("span", "dc-count", plural(og.length, "quest")));
       c.appendChild(head);
       og.forEach(function (t) { c.appendChild(lineEl("Ongoing", t, t.title)); });
       root.appendChild(c);
@@ -1299,8 +1299,8 @@
     if (blCount) {
       var chip = el("button", "bl-chip"); chip.type = "button"; chip.id = "backlogChip";
       chip.appendChild(el("span", "bl-badge", String(blCount)));
-      chip.appendChild(el("span", null, "Backlog · " + plural(blCount, "overdue task")));
-      chip.setAttribute("aria-label", "Open backlog: " + plural(blCount, "overdue task"));
+      chip.appendChild(el("span", null, "Backlog · " + plural(blCount, "overdue quest")));
+      chip.setAttribute("aria-label", "Open backlog: " + plural(blCount, "overdue quest"));
       chip.addEventListener("click", function () {
         view = "day"; prefs.view = "day"; savePrefs(); backlogOpen = true; prefs.backlogOpen = true; savePrefs();
         goTo(today, 0);
@@ -1332,7 +1332,7 @@
       if (openHigh) { var mx = el("span", "mx", "!"); mx.title = "High priority item"; b.appendChild(mx); }
       var tagNames = order.map(function (id) { return findTag(id).name; });
       b.setAttribute("aria-label", dayName(iso) + " " + longDate(iso) + ", " + plural(all.length, "item") +
-        (tagNames.length ? ", tags: " + tagNames.join(", ") : "") + (openHigh ? ", has high priority" : "") + (isOverdueDay(iso) ? ", has overdue tasks" : "") + (iso === today ? ", today" : ""));
+        (tagNames.length ? ", tags: " + tagNames.join(", ") : "") + (openHigh ? ", has high priority" : "") + (isOverdueDay(iso) ? ", has overdue quests" : "") + (iso === today ? ", today" : ""));
       b.addEventListener("click", function () { view = "day"; prefs.view = "day"; savePrefs(); goTo(iso, 0); });
       grid.appendChild(b);
     });
@@ -1513,7 +1513,7 @@
   function tagNames(ids) { return (ids || []).map(function (id) { var t = findTag(id); return t ? t.name : ""; }).filter(Boolean).join("; "); }
   function prioLabel(p) { return p === 3 ? "High" : p === 2 ? "Medium" : p === 1 ? "Low" : ""; }
   function buildCSV() {
-    var lines = [csvRow(["Day", "Date", "Planned item", "Priority", "Tags", "Done", "Day status"])];
+    var lines = [csvRow(["Day", "Date", "Side Quest", "Priority", "Tags", "Done", "Day status"])];
     // the week on screen (empty days included) plus every other date that has planned items
     var dates = shownWeek();
     Object.keys(state.schedule).forEach(function (k) { if (isISO(k) && state.schedule[k].items.length && dates.indexOf(k) < 0) dates.push(k); });
@@ -1526,7 +1526,7 @@
       });
     });
     lines.push("");
-    lines.push(csvRow(["Task", "Due date", "Status", "Priority", "Tags", "Done", "Notes", "Overdue"]));
+    lines.push(csvRow(["Quest", "Due date", "Status", "Priority", "Tags", "Done", "Notes", "Overdue"]));
     var tasks = state.tasks.slice().sort(function (a, b) {
       if (!a.due && !b.due) return 0; if (!a.due) return 1; if (!b.due) return -1; return byDue(a, b);
     });
@@ -1581,7 +1581,7 @@
 
   /* ---------- clear ---------- */
   $("resetBtn").addEventListener("click", function () {
-    if (!confirm("Clear all data? This deletes every task, planned item and tag saved on this device, including the old v2 backup.")) return;
+    if (!confirm("Clear all data? This deletes every quest, side quest and tag saved on this device, including the old v2 backup.")) return;
     try { localStorage.removeItem(KEY_V2); localStorage.removeItem(KEY + ":unreadable"); } catch (e) {}
     state = defaults(); save();
     laterOpen = false; filter = []; resetEditing();

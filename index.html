@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StarWolf Tasks</title>
-<meta name="app-version" content="3.2.0-starwolf">
+<meta name="app-version" content="3.3.0-starwolf">
 <meta name="theme-color" content="#0f1720">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Weekend to-do list and week schedule. Your tasks and plans are saved on this device only.">
@@ -349,6 +349,48 @@
   .daycard.hi{border-left:4px solid #a3213a}
   .mcell.mhi{box-shadow:inset 0 -3px 0 #a3213a}
   .mcell.istoday.mhi{box-shadow:inset 0 0 0 1px var(--accent),inset 0 -3px 0 #a3213a}
+
+  /* ---------- header menu ---------- */
+  .menuwrap{position:relative;flex:0 0 auto}
+  #menuBtn{font-size:26px;line-height:1;letter-spacing:1px;padding-bottom:8px}
+  .menu{position:absolute;right:0;top:calc(100% + 8px);z-index:25;min-width:220px;padding:6px;
+    background:var(--card);border:1px solid var(--trim);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.5),inset 0 0 0 1px rgba(201,164,76,.25)}
+  .menu[hidden]{display:none}
+  html[data-theme="starwolf"] .menu{background:linear-gradient(180deg,#20303f,#182430);border-color:#c9a44c}
+  .mi{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 14px;border:none;border-radius:10px;background:transparent;color:var(--text);
+    font-size:16px;font-weight:600;text-align:left}
+  .mi:hover,.mi:focus-visible{background:var(--accent-bg)}
+  .mi-ico{width:22px;text-align:center;color:var(--accent)}
+  .mi + .mi{margin-top:2px;border-top:1px solid var(--line);border-radius:0 0 10px 10px}
+
+  /* ---------- backlog ---------- */
+  .backlog{margin:0 0 18px;border:1px solid var(--line);border-left:4px solid #a3213a;border-radius:14px;background:var(--card);overflow:hidden}
+  html[data-theme="starwolf"] .backlog{border-color:#5f93b5;border-left:4px solid #a3213a;background:linear-gradient(180deg,#20303f,#182430);
+    box-shadow:inset 0 0 0 2px transparent,inset 0 0 0 3px rgba(201,164,76,.25)}
+  .backlog>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 12px 6px 14px}
+  .backlog>summary::-webkit-details-marker{display:none}
+  .backlog>summary::before{content:"▸";font-size:16px;color:var(--muted);transition:transform .15s}
+  .backlog[open]>summary::before{transform:rotate(90deg)}
+  .bl-title{font-weight:700;font-size:17px;flex:0 0 auto}
+  html[data-theme="starwolf"] .bl-title{font-family:var(--serif);font-variant:small-caps;letter-spacing:.06em;font-size:19px}
+  .bl-badge{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:#8b1e2e;color:#fbf6ea;
+    border:1px solid #c9a44c;font-size:13px;font-weight:800}
+  html[data-theme="plain"] .bl-badge{background:var(--red-bg);color:var(--red);border-color:var(--red)}
+  .bl-all{margin-left:auto;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--accent);font-weight:600;font-size:14px}
+  .bl-body{padding:0 10px 10px}
+  .bl-item{display:flex;align-items:flex-start;gap:4px;border-top:1px solid var(--line);padding:6px 0 4px}
+  .bl-item .check{margin:0}
+  .bl-main{flex:1;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:4px 6px;border:none;border-radius:10px;
+    background:transparent;text-align:left;font-size:16px;overflow-wrap:anywhere}
+  .bl-title-text{font-weight:650}
+  .bl-date{color:var(--red);font-size:13px;margin-top:2px}
+  .bl-move{flex:0 0 auto;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-weight:600;font-size:13.5px;margin-top:2px}
+  .bl-note{color:var(--muted);font-size:12.5px;margin:6px 4px 0}
+  .bl-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 0 12px;padding:6px 14px;border-radius:999px;border:1px solid #a3213a;
+    background:var(--card);color:var(--text);font-weight:700;font-size:14.5px}
+  .dc-over{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;border:1px solid #a3213a;color:var(--red);font-size:11.5px;font-weight:700;
+    font-variant:normal;letter-spacing:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .mcell.mover::after{content:"";position:absolute;left:50%;bottom:3px;transform:translateX(-50%);width:16px;height:3px;border-radius:2px;background:#c4404f;opacity:.85}
   .emblem svg{width:100%;height:100%;display:block}
 </style>
 </head>
@@ -430,8 +472,13 @@
       <p class="tagline">Stand your watch</p>
       <p class="who" id="weekLabel"></p>
     </div>
-    <button class="btn small" id="exportBtn" type="button" title="Download the week shown, plus all tasks, as CSV" aria-label="Export CSV">⬇ <span>CSV</span></button>
-    <button class="btn icon" id="themeBtn" type="button" aria-label="Switch theme" title="Switch theme">◐</button>
+    <div class="menuwrap">
+      <button class="btn icon" id="menuBtn" type="button" aria-label="Menu" aria-haspopup="menu" aria-expanded="false" aria-controls="appMenu" title="Menu">⋯</button>
+      <div class="menu" id="appMenu" role="menu" aria-label="Menu" hidden>
+        <button class="mi" id="menuExport" role="menuitem" type="button" tabindex="-1"><span class="mi-ico" aria-hidden="true">⬇</span> Export CSV</button>
+        <button class="mi" id="menuTheme" role="menuitem" type="button" tabindex="-1"><span class="mi-ico" aria-hidden="true">◐</span> <span id="menuThemeLabel">Switch theme</span></button>
+      </div>
+    </div>
   </header>
   <div class="rule" aria-hidden="true"></div>
   <div class="knot" aria-hidden="true"></div>
@@ -479,7 +526,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "3.2.0-starwolf";
+  var APP_VERSION = "3.3.0-starwolf";
   var KEY = "weekendTasks:v3", KEY_V2 = "weekendTasks:v2", KEY_PREFS = "weekendTasks:prefs";
   var DAYNAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -542,12 +589,13 @@
 
   /* ---------- preferences (view + theme) ---------- */
   function loadPrefs() {
-    var p = { view: "day", theme: "starwolf" };
+    var p = { view: "day", theme: "starwolf", backlogOpen: true };
     try {
       var s = JSON.parse(localStorage.getItem(KEY_PREFS) || "null");
       if (s && /^(day|week|month)$/.test(s.view)) p.view = s.view;
       if (s && s.theme === "plain") p.theme = "plain";
       else if (s && /^(starwolf|wolves)$/.test(s.theme)) p.theme = "starwolf"; // "wolves" is the old id of this theme
+      if (s && typeof s.backlogOpen === "boolean") p.backlogOpen = s.backlogOpen;
     } catch (e) {}
     return p;
   }
@@ -746,7 +794,8 @@
     if (m) m.setAttribute("content", prefs.theme === "starwolf" ? "#0f1720" : "#1a1a2e");
     $("themeName").textContent = prefs.theme === "starwolf" ? "StarWolf" : "Plain dark";
     var label = "Switch to " + (prefs.theme === "starwolf" ? "plain dark" : "StarWolf") + " theme";
-    $("themeBtn").setAttribute("aria-label", label); $("themeBtn").title = label;
+    $("menuThemeLabel").textContent = "Theme: " + (prefs.theme === "starwolf" ? "StarWolf" : "Plain dark") + " (tap to switch)";
+    $("menuTheme").setAttribute("aria-label", label);
   }
   function toggleTheme() {
     prefs.theme = prefs.theme === "starwolf" ? "plain" : "starwolf";
@@ -955,15 +1004,92 @@
     return card;
   }
 
+  /* ---------- backlog (derived: unfinished tasks dated before today) ---------- */
+  var backlogOpen = prefs.backlogOpen !== false;
+  function daysBetween(a, b) { return Math.round((toDate(b) - toDate(a)) / 86400000); }
+  function backlogTasks() {
+    return state.tasks.filter(function (t) { return t.due && t.due < today && !t.done && matches(t); })
+      .map(function (t, i) { return { t: t, i: i }; })
+      .sort(function (a, b) {
+        if (a.t.priority !== b.t.priority) return b.t.priority - a.t.priority;
+        if (a.t.due !== b.t.due) return a.t.due < b.t.due ? -1 : 1;
+        return a.i - b.i;
+      }).map(function (o) { return o.t; });
+  }
+  function agoText(iso) {
+    var n = daysBetween(iso, today);
+    return n === 1 ? "yesterday" : n + " days ago";
+  }
+  function moveToToday(list) {
+    list.forEach(function (t) { t.due = today; });
+    save(); render();
+  }
+  function backlogSection() {
+    var list = backlogTasks();
+    if (!list.length) return null;
+    var det = el("details", "backlog"); det.id = "backlog"; det.open = backlogOpen;
+    var sum = el("summary");
+    sum.appendChild(el("span", "bl-title", "Backlog"));
+    var badge = el("span", "bl-badge", String(list.length)); badge.setAttribute("aria-label", plural(list.length, "overdue task"));
+    sum.appendChild(badge);
+    var all = el("button", "bl-all", "Move all to today"); all.type = "button"; all.id = "backlogAll";
+    all.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (!confirm("Move all " + plural(list.length, "backlog task") + " to today?")) return;
+      moveToToday(list); toast("Moved to today");
+    });
+    sum.appendChild(all);
+    det.appendChild(sum);
+    var body = el("div", "bl-body");
+    list.forEach(function (t) {
+      var row = el("div", "bl-item"); row.dataset.task = t.id;
+      var chk = el("button", "check"); chk.type = "button";
+      chk.setAttribute("aria-pressed", "false"); chk.setAttribute("aria-label", "Mark done: " + t.title);
+      chk.appendChild(el("span", "box", "✓"));
+      chk.addEventListener("click", function () { t.done = true; save(); render(); toast("Marked done"); });
+      row.appendChild(chk);
+      var main = el("button", "bl-main"); main.type = "button";
+      main.setAttribute("aria-label", "Edit task: " + t.title);
+      var tt = el("span", "bl-title-text");
+      var pe = prioEl(t.priority); if (pe) tt.appendChild(pe);
+      tt.appendChild(document.createTextNode(t.title));
+      main.appendChild(tt);
+      main.appendChild(el("span", "bl-date", shortDay(t.due) + " " + longDate(t.due, false) + ", " + agoText(t.due)));
+      var tr = tagRow(t.tags); if (tr) main.appendChild(tr);
+      main.addEventListener("click", function () {
+        formMode = t.id; editingItem = null;
+        if (view !== "day") { view = "day"; prefs.view = "day"; savePrefs(); }
+        viewIso = t.due;
+        render();
+        var f = $("taskForm"); if (f) f.scrollIntoView({ block: "nearest" });
+      });
+      row.appendChild(main);
+      var mv = el("button", "bl-move", "Move to today"); mv.type = "button";
+      mv.setAttribute("aria-label", "Move to today: " + t.title);
+      mv.addEventListener("click", function () { moveToToday([t]); toast("Moved to today"); });
+      row.appendChild(mv);
+      body.appendChild(row);
+    });
+    det.appendChild(body);
+    det.addEventListener("toggle", function () { backlogOpen = det.open; prefs.backlogOpen = det.open; savePrefs(); });
+    return det;
+  }
+
   /* ---------- day view ---------- */
   function renderDay(root) {
     var d = viewIso, week = shownWeek();
+    var showBacklog = d === today;
 
+    if (showBacklog) { var bl = backlogSection(); if (bl) root.appendChild(bl); }
     var sec = el("section", "block");
     var due = dayTasks(d), ongoing = ongoingTasks();
     // one list: done last, then priority; due-today tasks ahead of ongoing ones at equal priority
     var combined = sortItems(due.concat(ongoing), function (a, b) { return (a.due ? 0 : 1) - (b.due ? 0 : 1); });
-    var later = state.tasks.filter(function (t) { return t.due && (t.due < week[0] || t.due > week[6]) && matches(t); }).sort(byDue);
+    var later = state.tasks.filter(function (t) {
+      if (!t.due || !(t.due < week[0] || t.due > week[6]) || !matches(t)) return false;
+      if (showBacklog && t.due < today && !t.done) return false; // listed in the Backlog instead
+      return true;
+    }).sort(byDue);
     var inWeekOther = state.tasks.filter(function (t) { return t.due && t.due !== d && t.due >= week[0] && t.due <= week[6] && matches(t); }).sort(byDue);
 
     var sh = el("div", "section-head");
@@ -1123,16 +1249,23 @@
     var tr = tagRow(obj.tags); if (tr) l.appendChild(tr);
     return l;
   }
+  function isOverdueDay(iso) {
+    return iso < today && state.tasks.some(function (t) { return t.due === iso && !t.done && matches(t); });
+  }
   function renderWeek(root) {
+    var bl = backlogSection(); if (bl) root.appendChild(bl);
     shownWeek().forEach(function (iso) {
       var tasks = dayTasks(iso), items = dayItems(iso);
       var hiDay = tasks.concat(items).some(function (x) { return !x.done && x.priority === 3; });
       var card = el("button", "daycard" + (iso === today ? " today" : "") + (hiDay ? " hi" : "")); card.type = "button";
       card.dataset.day = iso;
-      card.setAttribute("aria-label", "Open " + dayName(iso) + " " + longDate(iso) + ": " + plural(tasks.length, "task") + ", " + plural(items.length, "planned item"));
+      card.setAttribute("aria-label", "Open " + dayName(iso) + " " + longDate(iso) + ": " + plural(tasks.length, "task") + ", " + plural(items.length, "planned item") + (isOverdueDay(iso) ? ", has overdue tasks" : ""));
       var head = el("span", "dc-head");
       var dn = el("span", "dc-day", shortDay(iso) + " " + longDate(iso, false));
       if (iso === today) dn.appendChild(el("span", "todaytag", "Today"));
+      var overdue = isOverdueDay(iso);
+      if (overdue) dn.appendChild(el("span", "dc-over", "Overdue"));
+      if (overdue) card.classList.add("overdue");
       head.appendChild(dn);
       head.appendChild(el("span", "dc-count", plural(tasks.length, "task") + " · " + plural(items.length, "item")));
       card.appendChild(head);
@@ -1162,6 +1295,19 @@
     return cells;
   }
   function renderMonth(root) {
+    var blCount = backlogTasks().length;
+    if (blCount) {
+      var chip = el("button", "bl-chip"); chip.type = "button"; chip.id = "backlogChip";
+      chip.appendChild(el("span", "bl-badge", String(blCount)));
+      chip.appendChild(el("span", null, "Backlog · " + plural(blCount, "overdue task")));
+      chip.setAttribute("aria-label", "Open backlog: " + plural(blCount, "overdue task"));
+      chip.addEventListener("click", function () {
+        view = "day"; prefs.view = "day"; savePrefs(); backlogOpen = true; prefs.backlogOpen = true; savePrefs();
+        goTo(today, 0);
+        var b = $("backlog"); if (b) b.scrollIntoView({ block: "nearest" });
+      });
+      root.appendChild(chip);
+    }
     var grid = el("div", "mgrid"); grid.id = "monthGrid";
     ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"].forEach(function (n) { grid.appendChild(el("div", "mh", n)); });
     monthCells().forEach(function (iso) {
@@ -1169,7 +1315,7 @@
       var items = daySchedule(iso).items.filter(matches);
       var all = tasks.concat(items);
       var openHigh = all.some(function (x) { return !x.done && x.priority === 3; });
-      var b = el("button", "mcell" + (sameMonth(iso, viewIso) ? "" : " other") + (iso === today ? " istoday" : "") + (iso === viewIso ? " sel" : "") + (openHigh ? " mhi" : "")); b.type = "button";
+      var b = el("button", "mcell" + (sameMonth(iso, viewIso) ? "" : " other") + (iso === today ? " istoday" : "") + (iso === viewIso ? " sel" : "") + (openHigh ? " mhi" : "") + (isOverdueDay(iso) ? " mover" : "")); b.type = "button";
       b.dataset.day = iso;
       b.appendChild(el("span", "mn", String(parseInt(iso.slice(8), 10))));
       var counts = {}, order = [], untagged = 0;
@@ -1186,7 +1332,7 @@
       if (openHigh) { var mx = el("span", "mx", "!"); mx.title = "High priority item"; b.appendChild(mx); }
       var tagNames = order.map(function (id) { return findTag(id).name; });
       b.setAttribute("aria-label", dayName(iso) + " " + longDate(iso) + ", " + plural(all.length, "item") +
-        (tagNames.length ? ", tags: " + tagNames.join(", ") : "") + (openHigh ? ", has high priority" : "") + (iso === today ? ", today" : ""));
+        (tagNames.length ? ", tags: " + tagNames.join(", ") : "") + (openHigh ? ", has high priority" : "") + (isOverdueDay(iso) ? ", has overdue tasks" : "") + (iso === today ? ", today" : ""));
       b.addEventListener("click", function () { view = "day"; prefs.view = "day"; savePrefs(); goTo(iso, 0); });
       grid.appendChild(b);
     });
@@ -1329,7 +1475,6 @@
   $("prevBtn").addEventListener("click", function () { goTo(step(-1), -1); });
   $("nextBtn").addEventListener("click", function () { goTo(step(1), 1); });
   $("todayBtn").addEventListener("click", function () { goTo(today, today > viewIso ? 1 : -1); });
-  $("themeBtn").addEventListener("click", toggleTheme);
   $("themeBtn2").addEventListener("click", toggleTheme);
 
   document.addEventListener("keydown", function (e) {
@@ -1381,16 +1526,16 @@
       });
     });
     lines.push("");
-    lines.push(csvRow(["Task", "Due date", "Status", "Priority", "Tags", "Done", "Notes"]));
+    lines.push(csvRow(["Task", "Due date", "Status", "Priority", "Tags", "Done", "Notes", "Overdue"]));
     var tasks = state.tasks.slice().sort(function (a, b) {
       if (!a.due && !b.due) return 0; if (!a.due) return 1; if (!b.due) return -1; return byDue(a, b);
     });
     tasks.forEach(function (t) {
-      lines.push(csvRow([t.title, t.due || "", (STATUSES[t.status] || STATUSES.none).label, prioLabel(t.priority), tagNames(t.tags), t.done ? "Yes" : "No", t.notes]));
+      lines.push(csvRow([t.title, t.due || "", (STATUSES[t.status] || STATUSES.none).label, prioLabel(t.priority), tagNames(t.tags), t.done ? "Yes" : "No", t.notes, (t.due && t.due < today && !t.done) ? "Yes" : "No"]));
     });
     return "\ufeff" + lines.join("\r\n") + "\r\n";
   }
-  $("exportBtn").addEventListener("click", function () {
+  function exportCSV() {
     var csv = buildCSV(), name = "weekend-schedule-export.csv", a = document.createElement("a"), url = null;
     a.download = name;
     try { url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.href = url; }
@@ -1398,6 +1543,40 @@
     document.body.appendChild(a); a.click(); a.remove();
     if (url) setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
     toast("Exported " + name);
+  }
+
+  /* ---------- header menu ---------- */
+  var menuOpen = false;
+  function menuItems() { return Array.prototype.slice.call($("appMenu").querySelectorAll('[role="menuitem"]')); }
+  function openMenu(focusLast) {
+    menuOpen = true; $("appMenu").hidden = false; $("menuBtn").setAttribute("aria-expanded", "true");
+    var items = menuItems();
+    try { (focusLast ? items[items.length - 1] : items[0]).focus(); } catch (e) {}
+  }
+  function closeMenu(refocus) {
+    if (!menuOpen) return;
+    menuOpen = false; $("appMenu").hidden = true; $("menuBtn").setAttribute("aria-expanded", "false");
+    if (refocus) { try { $("menuBtn").focus(); } catch (e) {} }
+  }
+  $("menuBtn").addEventListener("click", function () { if (menuOpen) closeMenu(false); else openMenu(false); });
+  $("menuBtn").addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); openMenu(e.key === "ArrowUp"); }
+  });
+  $("menuExport").addEventListener("click", function () { closeMenu(true); exportCSV(); });
+  $("menuTheme").addEventListener("click", function () { closeMenu(true); toggleTheme(); });
+  $("appMenu").addEventListener("keydown", function (e) {
+    var items = menuItems(), i = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); e.stopPropagation(); items[(i + 1) % items.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); e.stopPropagation(); items[(i - 1 + items.length) % items.length].focus(); }
+    else if (e.key === "Home") { e.preventDefault(); items[0].focus(); }
+    else if (e.key === "End") { e.preventDefault(); items[items.length - 1].focus(); }
+    else if (e.key === "Tab") { closeMenu(false); }
+  });
+  document.addEventListener("pointerdown", function (e) {
+    if (menuOpen && !(e.target.closest && e.target.closest(".menuwrap"))) closeMenu(false);
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    if (menuOpen && e.key === "Escape") { e.preventDefault(); closeMenu(true); }
   });
 
   /* ---------- clear ---------- */

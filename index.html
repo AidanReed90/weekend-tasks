@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StarWolf</title>
-<meta name="app-version" content="3.7.0-starwolf">
+<meta name="app-version" content="3.8.0-starwolf">
 <meta name="theme-color" content="#0f1720">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Weekend to-do list and week schedule. Your tasks and plans are saved on this device only.">
@@ -97,7 +97,7 @@
   html[data-theme="starwolf"] .knot{display:block}
 
   /* view switcher + filters */
-  .switcher{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .switcher{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
   .switcher button{min-height:48px;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:15.5px;
     border-right:1px solid var(--line)}
   .switcher button:last-child{border-right:none}
@@ -414,6 +414,83 @@
   @media (prefers-reduced-motion:reduce){
     .cheer.show .cheer-in{animation:cheerFade 2.7s ease both}
     @keyframes cheerFade{0%{opacity:0;transform:none}12%{opacity:1;transform:none}82%{opacity:1;transform:none}100%{opacity:0;transform:none}}}
+
+  /* ---------- Stats ---------- */
+  .daynav[hidden]{display:none}
+  .stats{--st-c:#8aa4ff;--st-t:#4b5388;--st-cink:#10142e;--st-tink:#e8ebff;--st-od:#ff8a80}
+  html[data-theme="starwolf"] .stats{--st-c:#d9b650;--st-t:#4f7595;--st-cink:#1d1805;--st-tink:#eef6fb;--st-od:#ff9aa6}
+  .st-headrow{display:block;margin-bottom:6px}
+  .st-title{margin-bottom:8px}
+  .st-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .st-tab{min-height:46px;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:12px;font-weight:700;font-size:14.5px;padding:0 4px}
+  .st-tab[aria-selected="true"]{background:var(--accent-bg);color:var(--text);border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+  html[data-theme="starwolf"] .st-tab{font-family:var(--serif);font-variant:small-caps;letter-spacing:.05em;font-size:16px}
+  html[data-theme="starwolf"] .st-tab[aria-selected="true"]{border-color:var(--trim);box-shadow:inset 0 -3px 0 var(--trim);color:#f4ecd3}
+  .st-tab:focus-visible,.pill-bl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .st-sub{margin:10px 2px 10px;font-size:15px;color:var(--text);font-weight:600}
+  .st-sub .st-range{color:var(--muted);font-weight:600}
+  .st-filt{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:6px 8px 6px 12px;border:1px dashed var(--line);border-radius:12px;font-size:13px;color:var(--muted)}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 11px;min-width:0}
+  html[data-theme="starwolf"] .kpi{border-color:#3b4d62;box-shadow:inset 0 0 0 2px var(--card),inset 0 0 0 3px rgba(201,164,76,.35)}
+  .kpi-r{grid-column:1 / -1}
+  .kpi-l{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  html[data-theme="starwolf"] .kpi-l{font-family:var(--serif);font-variant:small-caps;text-transform:none;letter-spacing:.09em;font-size:14.5px;color:var(--accent)}
+  .kpi-n{font-size:38px;line-height:1.1;font-weight:800;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .kpi-c .kpi-n{color:var(--st-c)}
+  .kpi-t .kpi-n{color:var(--accent)}
+  .kpi-r .kpi-n{color:var(--text)}
+  .kpi-s{font-size:12.5px;color:var(--muted);line-height:1.45}
+  .badge-od{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#a3213a;color:#fff;font-weight:700;font-size:12px;white-space:nowrap}
+  .pbar{height:10px;border-radius:6px;background:rgba(127,140,160,.25);overflow:hidden;margin:6px 0 6px}
+  .pfill{display:block;height:100%;background:var(--st-c);border-radius:6px}
+  .st-pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;align-items:center}
+  .pill-bl{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #a3213a;background:rgba(163,33,58,.18);color:var(--st-od);font-weight:700;font-size:14px}
+  .pill-note{font-size:12.5px;color:var(--muted);padding:2px 4px;line-height:1.4}
+  .st-card{padding:12px}
+  .st-h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  html[data-theme="starwolf"] .st-h3{font-family:var(--serif);font-variant:small-caps;text-transform:none;letter-spacing:.09em;font-size:16px;color:var(--accent)}
+  .st-svg{display:block;width:100%;height:auto;overflow:visible}
+  .st-svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .st-lab{font-size:12.5px;fill:var(--text);font-weight:600}
+  .st-lab.st-r{fill:var(--muted);font-weight:500}
+  .st-track{fill:rgba(127,140,160,.18)}
+  .st-c{fill:var(--st-c)}
+  .st-t{fill:var(--st-t)}
+  .st-in{font-size:12px;font-weight:800}
+  .st-in-c{fill:var(--st-cink)}
+  .st-in-t{fill:var(--st-tink)}
+  .st-top{font-size:11px;fill:var(--text);font-weight:700}
+  .st-grid{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4;opacity:.55}
+  .st-base{stroke:var(--line);stroke-width:1.5}
+  .st-cur{fill:rgba(201,164,76,.10);stroke:var(--trim);stroke-width:1;opacity:.9}
+  .st-x{font-size:12px;fill:var(--muted);font-weight:600}
+  .st-x-cur{fill:var(--text);font-weight:800}
+  .st-x2{font-size:10.5px;fill:var(--muted);opacity:.85}
+  .st-legend{display:flex;gap:16px;margin-top:8px;font-size:13px;color:var(--muted)}
+  .st-legend .lg{display:inline-flex;align-items:center;gap:6px}
+  .sw{display:inline-block;width:12px;height:12px;border-radius:3px}
+  .sw-c{background:var(--st-c)}
+  .sw-t{background:var(--st-t)}
+  .st-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:7px 0;border-top:1px solid rgba(127,140,160,.18)}
+  .st-h3 + .st-row{border-top:none}
+  .st-rn{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;min-width:0}
+  .st-rn .sw-dot{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none}
+  .st-rc{font-size:12.5px;color:var(--muted);text-align:right;white-space:nowrap}
+  .sbar{grid-column:1 / -1;display:flex;height:7px;border-radius:4px;overflow:hidden;background:rgba(127,140,160,.2);margin-top:4px}
+  .sbar .sb-c{background:var(--st-c);display:block}
+  .sbar .sb-t{background:var(--st-t);display:block}
+  .st-pm{display:inline-block;min-width:30px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+  .st-pm.p3{color:var(--st-od)}
+  .st-pm.p2{color:var(--amber)}
+  .st-pm.p1{color:var(--blue)}
+  .st-none{font-size:13px;color:var(--muted);padding:4px 0}
+  .st-empty{text-align:center;padding:30px 18px 28px;border:1px dashed var(--line);border-radius:14px;background:var(--card)}
+  html[data-theme="starwolf"] .st-empty{border:1px solid #3b4d62;box-shadow:inset 0 0 0 2px var(--card),inset 0 0 0 3px rgba(201,164,76,.35)}
+  .st-empty-ico{font-size:34px;color:var(--trim);line-height:1;margin-bottom:8px}
+  .st-empty-h{font-size:18px;font-weight:700;color:var(--text)}
+  html[data-theme="starwolf"] .st-empty-h{font-family:var(--serif);font-variant:small-caps;letter-spacing:.07em;font-size:20px}
+  .st-empty-p{margin-top:6px;font-size:14px;color:var(--muted);line-height:1.5}
   .emblem svg{width:100%;height:100%;display:block}
 </style>
 </head>
@@ -524,10 +601,11 @@
     <button type="button" data-view="day" aria-pressed="true">Day</button>
     <button type="button" data-view="week" aria-pressed="false">Week</button>
     <button type="button" data-view="month" aria-pressed="false">Month</button>
+    <button type="button" data-view="stats" aria-pressed="false">Stats</button>
   </div>
   <div class="filters" id="filters" role="group" aria-label="Filter by tag"></div>
 
-  <nav class="daynav" aria-label="Navigation">
+  <nav class="daynav" id="daynav" aria-label="Navigation">
     <button class="arrow" id="prevBtn" type="button" aria-label="Previous day">‹</button>
     <div class="daytitle" aria-live="polite">
       <div class="d" id="dayName"></div>
@@ -552,7 +630,7 @@
       <button class="reset" id="themeBtn2" type="button">Theme: <span id="themeName"></span></button>
       <button class="reset" id="resetBtn" type="button">Clear all data</button>
     </div>
-    <div>Saved on this device only (browser localStorage). Swipe left/right, use the arrows, or the ← → keys to move by a day, week or month. Weeks run Saturday to Friday.</div>
+    <div>Saved on this device only (browser localStorage). Swipe left/right, use the arrows, or the ← → keys to move by a day, week or month. Weeks run Saturday to Friday (Stats weeks run Monday to Sunday).</div>
     <div id="verLine" style="margin-top:6px"></div>
   </footer>
 </div>
@@ -564,7 +642,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "3.7.0-starwolf";
+  var APP_VERSION = "3.8.0-starwolf";
   var KEY = "weekendTasks:v3", KEY_V2 = "weekendTasks:v2", KEY_PREFS = "weekendTasks:prefs";
   var DAYNAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -627,10 +705,11 @@
 
   /* ---------- preferences (view + theme) ---------- */
   function loadPrefs() {
-    var p = { view: "day", theme: "starwolf", backlogOpen: true, sound: true };
+    var p = { view: "day", theme: "starwolf", backlogOpen: true, sound: true, statsTab: "day" };
     try {
       var s = JSON.parse(localStorage.getItem(KEY_PREFS) || "null");
-      if (s && /^(day|week|month)$/.test(s.view)) p.view = s.view;
+      if (s && /^(day|week|month|stats)$/.test(s.view)) p.view = s.view;
+      if (s && /^(day|week|month|ytd)$/.test(s.statsTab)) p.statsTab = s.statsTab;
       if (s && s.theme === "plain") p.theme = "plain";
       else if (s && /^(starwolf|wolves)$/.test(s.theme)) p.theme = "starwolf"; // "wolves" is the old id of this theme
       if (s && typeof s.backlogOpen === "boolean") p.backlogOpen = s.backlogOpen;
@@ -663,13 +742,14 @@
       status: STATUSES.hasOwnProperty(t.status) ? t.status : "none",
       notes: typeof t.notes === "string" ? t.notes : "",
       done: !!t.done,
+      completedAt: t.done && isISO(t.completedAt) ? t.completedAt : null,
       tags: cleanTagIds(t.tags, known),
       priority: cleanPrio(t.priority)
     };
   }
   function cleanItem(x, known) {
     if (!x || typeof x.text !== "string" || !x.text.trim()) return null;
-    return { id: typeof x.id === "string" && x.id ? x.id : uid(), text: x.text, done: !!x.done, tags: cleanTagIds(x.tags, known), priority: cleanPrio(x.priority) };
+    return { id: typeof x.id === "string" && x.id ? x.id : uid(), text: x.text, done: !!x.done, completedAt: x.done && isISO(x.completedAt) ? x.completedAt : null, tags: cleanTagIds(x.tags, known), priority: cleanPrio(x.priority) };
   }
   // Accepts a parsed v2 or v3 object and returns a clean v3 state (v2 has no tags/priority; they start empty/none)
   function normalise(s, isV3) {
@@ -755,6 +835,8 @@
   }
   function findTask(id) { for (var i = 0; i < state.tasks.length; i++) if (state.tasks[i].id === id) return state.tasks[i]; return null; }
   function findTag(id) { for (var i = 0; i < state.tags.length; i++) if (state.tags[i].id === id) return state.tags[i]; return null; }
+  // one place that flips done, so Stats always knows when something was finished (Auckland date)
+  function setDone(o, done) { o.done = !!done; o.completedAt = done ? aucklandToday() : null; }
   function byDue(a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : 0; }
   function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
 
@@ -881,6 +963,13 @@
   }
   function renderHeader() {
     var week = shownWeek();
+    var onStats = view === "stats";
+    $("daynav").hidden = onStats;
+    if (onStats) {
+      $("weekLabel").textContent = "Stats · " + statsRange(prefs.statsTab).sub;
+      $("todayNote").hidden = true; $("strip").hidden = true; $("weekLine").hidden = true;
+      return;
+    }
     $("weekLabel").textContent = "Week of " + weekRange(week[0]);
     var dn = $("dayName"), dd = $("dayDate"); dd.textContent = "";
     var unit = view;
@@ -1005,7 +1094,7 @@
     chk.setAttribute("aria-label", (task.done ? "Mark not done: " : "Mark done: ") + task.title);
     chk.appendChild(el("span", "box", "✓"));
     chk.addEventListener("click", function () {
-      task.done = !task.done; save(); render();
+      setDone(task, !task.done); save(); render();
       toast(task.done ? "Marked done" : "Marked not done");
       if (task.done) celebrate();
     });
@@ -1086,7 +1175,7 @@
       var chk = el("button", "check"); chk.type = "button";
       chk.setAttribute("aria-pressed", "false"); chk.setAttribute("aria-label", "Mark done: " + t.title);
       chk.appendChild(el("span", "box", "✓"));
-      chk.addEventListener("click", function () { t.done = true; save(); render(); toast("Marked done"); celebrate(); });
+      chk.addEventListener("click", function () { setDone(t, true); save(); render(); toast("Marked done"); celebrate(); });
       row.appendChild(chk);
       var main = el("button", "bl-main"); main.type = "button";
       main.setAttribute("aria-label", "Edit quest: " + t.title);
@@ -1227,7 +1316,7 @@
     chk.setAttribute("aria-pressed", it.done ? "true" : "false");
     chk.setAttribute("aria-label", (it.done ? "Uncheck: " : "Check off: ") + it.text);
     chk.appendChild(el("span", "box", "✓"));
-    chk.addEventListener("click", function () { it.done = !it.done; save(); render(); if (it.done) celebrate(); });
+    chk.addEventListener("click", function () { setDone(it, !it.done); save(); render(); if (it.done) celebrate(); });
     li.appendChild(chk);
     var tx = el("button", "p-text"); tx.type = "button";
     var line = el("span", "ptxt"); var pe = prioEl(it.priority); if (pe) line.appendChild(pe);
@@ -1480,16 +1569,318 @@
   function focusTag() { var i = $("tagName"); if (i) { try { i.focus(); i.select(); } catch (e) {} } }
   $("sheet").addEventListener("click", function (e) { if (e.target === $("sheet")) { tagsOpen = false; tagEdit = null; renderSheet(); } });
 
+  /* ---------- stats (Daily / Weekly / Monthly / Year to date) ---------- */
+  var STATS_TABS = [["day", "Daily"], ["week", "Weekly"], ["month", "Monthly"], ["ytd", "YTD"]];
+  var STATS_WEEK_STARTS_MONDAY = true; // Stats weeks run Monday to Sunday (the Week view itself runs Saturday to Friday)
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function sv(tag, attrs, text) {
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) if (attrs.hasOwnProperty(k)) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function statsRange(tab) {
+    var t = today, p = t.split("-");
+    if (tab === "day") return { start: t, end: t, sub: shortDay(t) + " " + longDate(t) };
+    if (tab === "week") {
+      var s = addDays(t, -(STATS_WEEK_STARTS_MONDAY ? (dow(t) + 6) % 7 : (dow(t) + 1) % 7)), e = addDays(s, 6);
+      return { start: s, end: e, sub: shortDay(s) + " " + longDate(s, s.slice(0, 4) !== e.slice(0, 4)) + " – " + shortDay(e) + " " + longDate(e) };
+    }
+    if (tab === "month") return { start: p[0] + "-" + p[1] + "-01", end: p[0] + "-" + p[1] + "-" + pad2(daysInMonth(+p[0], +p[1])), sub: MONTHS[+p[1] - 1] + " " + p[0] };
+    return { start: p[0] + "-01-01", end: t, sub: "1 Jan – " + longDate(t) };
+  }
+  function bucketCount(tab, r) {
+    return tab === "week" ? 7 : tab === "month" ? Math.ceil(daysInMonth(+r.start.slice(0, 4), +r.start.slice(5, 7)) / 7) : tab === "ytd" ? 12 : 0;
+  }
+  function bucketIndex(tab, r, iso) {
+    if (tab === "week") return Math.round((toDate(iso) - toDate(r.start)) / 86400000);
+    if (tab === "month") return Math.floor((+iso.slice(8, 10) - 1) / 7);
+    if (tab === "ytd") return +iso.slice(5, 7) - 1;
+    return 0;
+  }
+  // Everything the Stats page shows, computed from state (respects the tag filter)
+  function statsData(tab) {
+    var r = statsRange(tab);
+    var rows = [];
+    state.tasks.forEach(function (t) {
+      if (!matches(t)) return;
+      rows.push({ k: "q", done: !!t.done, due: t.due, date: t.done ? (t.completedAt || t.due) : t.due, tags: t.tags || [], prio: t.priority || 0 });
+    });
+    Object.keys(state.schedule).forEach(function (k) {
+      if (!isISO(k) || !state.schedule[k] || !Array.isArray(state.schedule[k].items)) return;
+      state.schedule[k].items.forEach(function (x) {
+        if (!matches(x)) return;
+        rows.push({ k: "s", done: !!x.done, due: k, date: x.done ? (x.completedAt || k) : k, tags: x.tags || [], prio: x.priority || 0 });
+      });
+    });
+    var d = { tab: tab, r: r, c: { q: 0, s: 0 }, t: { q: 0, s: 0 }, overdue: 0, undated: 0, ongoing: 0, backlog: 0,
+              buckets: [], tags: {}, untagged: { c: 0, t: 0 }, prio: [{ c: 0, t: 0 }, { c: 0, t: 0 }, { c: 0, t: 0 }, { c: 0, t: 0 }] };
+    var nb = bucketCount(tab, r), i;
+    for (i = 0; i < nb; i++) d.buckets.push({ c: 0, t: 0 });
+    function tally(row, kind) { // kind "c" or "t"
+      (kind === "c" ? d.c : d.t)[row.k]++;
+      if (nb && row.date) d.buckets[bucketIndex(tab, r, row.date)][kind]++;
+      d.prio[row.prio][kind]++;
+      if (!row.tags.length) d.untagged[kind]++;
+      row.tags.forEach(function (id) { if (!d.tags[id]) d.tags[id] = { c: 0, t: 0 }; d.tags[id][kind]++; });
+    }
+    rows.forEach(function (row) {
+      if (!row.done && row.k === "q") {
+        if (!row.due) { d.ongoing++; return; }
+        if (row.due < today) d.backlog++;
+      }
+      if (!row.date) { // completed quest with no date at all: counts in year-to-date only
+        if (tab === "ytd") { d.undated++; tally({ k: row.k, tags: row.tags, prio: row.prio, date: null }, "c"); }
+        return;
+      }
+      if (row.date < r.start || row.date > r.end) return;
+      if (row.done) tally(row, "c");
+      else { tally(row, "t"); if (row.k === "q" && row.date < today) d.overdue++; }
+    });
+    d.cTotal = d.c.q + d.c.s; d.tTotal = d.t.q + d.t.s;
+    d.total = d.cTotal + d.tTotal;
+    d.rate = d.total ? Math.round(d.cTotal / d.total * 100) : null;
+    return d;
+  }
+
+  function kpiCard(cls, label, big, sub, bigAttr) {
+    var c = el("div", "kpi " + cls);
+    c.appendChild(el("div", "kpi-l", label));
+    var b = el("div", "kpi-n", big); b.setAttribute("data-stat", bigAttr); c.appendChild(b);
+    if (sub) c.appendChild(sub);
+    return c;
+  }
+  function subLine(q, s) {
+    var d = el("div", "kpi-s");
+    d.appendChild(el("span", null, plural(q, "quest")));
+    d.appendChild(document.createTextNode(" · "));
+    d.appendChild(el("span", null, plural(s, "side quest")));
+    return d;
+  }
+  function splitBar(c, t) {
+    var bar = el("div", "sbar"); bar.setAttribute("aria-hidden", "true");
+    var tot = c + t;
+    var a = el("span", "sb-c"); a.style.width = tot ? (c / tot * 100) + "%" : "0%";
+    var b = el("span", "sb-t"); b.style.width = tot ? (t / tot * 100) + "%" : "0%";
+    bar.appendChild(a); bar.appendChild(b);
+    return bar;
+  }
+  function chartSummary(d) {
+    if (d.tab === "day") return "Completed and to do today. Quests: " + d.c.q + " completed, " + d.t.q + " to do. Side quests: " + d.c.s + " completed, " + d.t.s + " to do.";
+    var names = [];
+    var i;
+    for (i = 0; i < d.buckets.length; i++) names.push(bucketLabel(d, i) + ": " + d.buckets[i].c + " completed, " + d.buckets[i].t + " to do");
+    return "Completed and to do by " + (d.tab === "week" ? "day" : d.tab === "month" ? "week of the month" : "month") + ". " + names.join("; ") + ".";
+  }
+  function bucketLabel(d, i) {
+    if (d.tab === "week") return shortDay(addDays(d.r.start, i));
+    if (d.tab === "month") return "W" + (i + 1);
+    return MONTHS[i];
+  }
+  function bucketCurrent(d, i) {
+    return d.tab === "week" ? addDays(d.r.start, i) === today : d.tab === "month" ? bucketIndex("month", d.r, today) === i : d.tab === "ytd" ? bucketIndex("ytd", d.r, today) === i : false;
+  }
+  function bucketSub(d, i) {
+    if (d.tab === "week") return String(+addDays(d.r.start, i).slice(8, 10));
+    if (d.tab === "month") {
+      var dim = daysInMonth(+d.r.start.slice(0, 4), +d.r.start.slice(5, 7)), a = i * 7 + 1, b = Math.min(dim, a + 6);
+      return a + "–" + b;
+    }
+    return "";
+  }
+  function drawChart(d) {
+    var W = 340, svg;
+    var label = chartSummary(d);
+    if (d.tab === "day") {
+      var H = 132;
+      svg = sv("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": label, "class": "st-svg", focusable: "false" });
+      [["Quests", d.c.q, d.t.q], ["Side quests", d.c.s, d.t.s]].forEach(function (row, idx) {
+        var y = 10 + idx * 60, c = row[1], t = row[2], tot = c + t, bw = W - 8, x0 = 4;
+        svg.appendChild(sv("text", { x: x0, y: y + 12, "class": "st-lab" }, row[0]));
+        svg.appendChild(sv("text", { x: W - 4, y: y + 12, "class": "st-lab st-r", "text-anchor": "end" }, tot ? c + " done · " + t + " to do" : "none today"));
+        svg.appendChild(sv("rect", { x: x0, y: y + 20, width: bw, height: 26, rx: 6, "class": "st-track" }));
+        if (tot) {
+          var cw = bw * c / tot, tw = bw - cw;
+          if (cw > 0) svg.appendChild(sv("rect", { x: x0, y: y + 20, width: cw, height: 26, rx: 6, "class": "st-c" }));
+          if (tw > 0) svg.appendChild(sv("rect", { x: x0 + cw, y: y + 20, width: tw, height: 26, rx: 6, "class": "st-t" }));
+          if (cw > 0 && tw > 0) svg.appendChild(sv("rect", { x: x0 + cw - 6, y: y + 20, width: 12, height: 26, "class": "st-c" })); // square the join
+          if (cw >= 22) svg.appendChild(sv("text", { x: x0 + cw / 2, y: y + 38, "class": "st-in st-in-c", "text-anchor": "middle" }, String(c)));
+          if (tw >= 22) svg.appendChild(sv("text", { x: x0 + cw + tw / 2, y: y + 38, "class": "st-in st-in-t", "text-anchor": "middle" }, String(t)));
+        }
+      });
+      return svg;
+    }
+    var n = d.buckets.length, H2 = 190, top = 20, base = 150, area = base - top;
+    var max = 3; d.buckets.forEach(function (b) { if (b.c + b.t > max) max = b.c + b.t; });
+    svg = sv("svg", { viewBox: "0 0 " + W + " " + H2, role: "img", "aria-label": label, "class": "st-svg", focusable: "false" });
+    var colW = (W - 8) / n, bw2 = Math.min(34, colW * 0.62);
+    [0.5, 1].forEach(function (f) { svg.appendChild(sv("line", { x1: 4, x2: W - 4, y1: base - area * f, y2: base - area * f, "class": "st-grid" })); });
+    svg.appendChild(sv("line", { x1: 4, x2: W - 4, y1: base, y2: base, "class": "st-base" }));
+    d.buckets.forEach(function (b, i) {
+      var cx = 4 + colW * i + colW / 2, cur = bucketCurrent(d, i), x = cx - bw2 / 2;
+      if (cur) svg.appendChild(sv("rect", { x: cx - colW / 2 + 1, y: 6, width: colW - 2, height: H2 - 10, rx: 7, "class": "st-cur" }));
+      var ch = area * b.c / max, th = area * b.t / max;
+      if (b.c) svg.appendChild(sv("rect", { x: x, y: base - ch, width: bw2, height: ch, rx: 3, "class": "st-c" }));
+      if (b.t) svg.appendChild(sv("rect", { x: x, y: base - ch - th, width: bw2, height: th, rx: 3, "class": "st-t" }));
+      if (b.c && ch >= 14) svg.appendChild(sv("text", { x: cx, y: base - ch / 2 + 4, "class": "st-in st-in-c", "text-anchor": "middle" }, String(b.c)));
+      if (b.t && th >= 14) svg.appendChild(sv("text", { x: cx, y: base - ch - th / 2 + 4, "class": "st-in st-in-t", "text-anchor": "middle" }, String(b.t)));
+      if (b.c + b.t) svg.appendChild(sv("text", { x: cx, y: base - ch - th - 4, "class": "st-top", "text-anchor": "middle" }, String(b.c + b.t)));
+      svg.appendChild(sv("text", { x: cx, y: base + 16, "class": "st-x" + (cur ? " st-x-cur" : ""), "text-anchor": "middle" }, bucketLabel(d, i)));
+      var sub = bucketSub(d, i);
+      if (sub) svg.appendChild(sv("text", { x: cx, y: base + 30, "class": "st-x2", "text-anchor": "middle" }, sub));
+    });
+    return svg;
+  }
+
+  function renderStats(root) {
+    var tab = prefs.statsTab, d = statsData(tab);
+    var wrap = el("section", "stats"); wrap.id = "statsView";
+
+    var head = el("div", "st-headrow");
+    head.appendChild(el("h2", "st-title", "Stats"));
+    var tabs = el("div", "st-tabs"); tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "Stats period");
+    STATS_TABS.forEach(function (tt) {
+      var b = el("button", "st-tab", tt[1]); b.type = "button"; b.id = "stTab-" + tt[0];
+      b.setAttribute("role", "tab"); b.setAttribute("data-tab", tt[0]);
+      b.setAttribute("aria-selected", tt[0] === tab ? "true" : "false");
+      b.setAttribute("aria-controls", "stPanel");
+      b.tabIndex = tt[0] === tab ? 0 : -1;
+      b.addEventListener("click", function () { setStatsTab(tt[0], false); });
+      b.addEventListener("keydown", function (e) {
+        var i = STATS_TABS.map(function (x) { return x[0]; }).indexOf(tt[0]), n = -1;
+        if (e.key === "ArrowRight") n = (i + 1) % STATS_TABS.length;
+        else if (e.key === "ArrowLeft") n = (i + STATS_TABS.length - 1) % STATS_TABS.length;
+        else if (e.key === "Home") n = 0; else if (e.key === "End") n = STATS_TABS.length - 1;
+        if (n >= 0) { e.preventDefault(); setStatsTab(STATS_TABS[n][0], true); }
+      });
+      tabs.appendChild(b);
+    });
+    head.appendChild(tabs);
+    wrap.appendChild(head);
+
+    var panel = el("div", "st-panel"); panel.id = "stPanel";
+    panel.setAttribute("role", "tabpanel"); panel.setAttribute("aria-labelledby", "stTab-" + tab);
+    var sub = el("div", "st-sub");
+    var rl = el("span", "st-range", d.r.sub); rl.id = "stRange"; sub.appendChild(rl);
+    panel.appendChild(sub);
+
+    if (filter.length) {
+      var names = filter.map(function (id) { var t = findTag(id); return t ? t.name : ""; }).filter(Boolean).join(", ");
+      var fn = el("div", "st-filt");
+      fn.appendChild(el("span", null, "Filtered by tag: " + names));
+      var cf = el("button", "btn small", "Clear filter"); cf.type = "button"; cf.id = "stClearFilter";
+      cf.addEventListener("click", function () { filter = []; render(); });
+      fn.appendChild(cf);
+      panel.appendChild(fn);
+    }
+
+    // KPI cards
+    var kp = el("div", "kpis");
+    kp.appendChild(kpiCard("kpi-c", "Completed", String(d.cTotal), subLine(d.c.q, d.c.s), "completed"));
+    var todoSub = subLine(d.t.q, d.t.s);
+    if (d.overdue > 0) { var ob = el("span", "badge-od", d.overdue + " overdue"); ob.id = "stOverdue"; todoSub.appendChild(ob); }
+    kp.appendChild(kpiCard("kpi-t", "To Do", String(d.tTotal), todoSub, "todo"));
+    var rate = kpiCard("kpi-r", "Completion rate", d.rate == null ? "—" : d.rate + "%", null, "rate");
+    var pb = el("div", "pbar"); pb.setAttribute("role", "progressbar"); pb.setAttribute("aria-label", "Completion rate");
+    pb.setAttribute("aria-valuemin", "0"); pb.setAttribute("aria-valuemax", "100"); pb.setAttribute("aria-valuenow", String(d.rate == null ? 0 : d.rate));
+    pb.setAttribute("aria-valuetext", d.rate == null ? "No items in this period" : d.rate + " percent");
+    var pf = el("span", "pfill"); pf.style.width = (d.rate == null ? 0 : d.rate) + "%"; pb.appendChild(pf);
+    rate.appendChild(pb);
+    var rs = el("div", "kpi-s", d.total ? d.cTotal + " of " + d.total + " done" : "Nothing planned yet");
+    rate.appendChild(rs);
+    kp.appendChild(rate);
+    panel.appendChild(kp);
+
+    // backlog / ongoing / undated notes
+    var pills = el("div", "st-pills");
+    if (d.backlog > 0) {
+      var bp = el("button", "pill-bl", "Backlog (overdue): " + d.backlog); bp.type = "button"; bp.id = "stBacklog";
+      bp.setAttribute("aria-label", "Backlog, " + plural(d.backlog, "overdue quest") + ". Open the Day view");
+      bp.addEventListener("click", function () { prefs.backlogOpen = true; view = "day"; prefs.view = "day"; viewIso = today; savePrefs(); resetEditing(); render(); });
+      pills.appendChild(bp);
+    }
+    if (d.ongoing > 0) pills.appendChild(el("span", "pill-note", "Ongoing (no due date): " + plural(d.ongoing, "open quest") + ", not counted"));
+    if (d.undated > 0) pills.appendChild(el("span", "pill-note", plural(d.undated, "completed quest") + " with no date, counted in year to date only"));
+    if (pills.childNodes.length) panel.appendChild(pills);
+
+    if (!d.total) {
+      var em = el("div", "st-empty"); em.id = "stEmpty";
+      em.appendChild(el("div", "st-empty-ico", "☾"));
+      em.appendChild(el("div", "st-empty-h", "The watch is quiet"));
+      em.appendChild(el("div", "st-empty-p", filter.length ? "No quests or side quests match this tag in this period." : "No quests or side quests fall in this period yet. Add some and your tally will appear here."));
+      panel.appendChild(em);
+      wrap.appendChild(panel); root.appendChild(wrap);
+      return;
+    }
+
+    // chart
+    var cc = el("div", "card st-card");
+    cc.appendChild(el("h3", "st-h3", d.tab === "day" ? "Today" : d.tab === "week" ? "This week by day" : d.tab === "month" ? "This month by week" : "This year by month"));
+    cc.appendChild(drawChart(d));
+    var lg = el("div", "st-legend");
+    var l1 = el("span", "lg"); l1.appendChild(el("i", "sw sw-c")); l1.appendChild(document.createTextNode("Completed"));
+    var l2 = el("span", "lg"); l2.appendChild(el("i", "sw sw-t")); l2.appendChild(document.createTextNode("To Do"));
+    lg.appendChild(l1); lg.appendChild(l2);
+    cc.appendChild(lg);
+    panel.appendChild(cc);
+
+    // by tag
+    var tc = el("div", "card st-card"); tc.id = "stByTag";
+    tc.appendChild(el("h3", "st-h3", "By tag"));
+    var any = false;
+    state.tags.forEach(function (tg) {
+      var v = d.tags[tg.id]; if (!v || !(v.c + v.t)) return;
+      any = true;
+      var row = el("div", "st-row"); row.setAttribute("data-tag", tg.id);
+      var nm = el("div", "st-rn"); var dot = el("span", "sw-dot"); dot.style.background = colorHex(tg.color);
+      nm.appendChild(dot); nm.appendChild(el("span", null, tg.name)); row.appendChild(nm);
+      row.appendChild(el("div", "st-rc", v.c + " done · " + v.t + " to do"));
+      row.appendChild(splitBar(v.c, v.t));
+      tc.appendChild(row);
+    });
+    if (d.untagged.c + d.untagged.t > 0) {
+      any = true;
+      var ur = el("div", "st-row"); ur.setAttribute("data-tag", "none");
+      var un = el("div", "st-rn"); var ud = el("span", "sw-dot"); ud.style.background = "#7d8794"; un.appendChild(ud); un.appendChild(el("span", null, "No tag")); ur.appendChild(un);
+      ur.appendChild(el("div", "st-rc", d.untagged.c + " done · " + d.untagged.t + " to do"));
+      ur.appendChild(splitBar(d.untagged.c, d.untagged.t));
+      tc.appendChild(ur);
+    }
+    if (!any) tc.appendChild(el("div", "st-none", "No tagged items in this period."));
+    panel.appendChild(tc);
+
+    // by priority
+    var pc = el("div", "card st-card"); pc.id = "stByPrio";
+    pc.appendChild(el("h3", "st-h3", "By priority"));
+    [[3, "High", "!!!"], [2, "Medium", "!!"], [1, "Low", "!"], [0, "None", "–"]].forEach(function (pr) {
+      var v = d.prio[pr[0]];
+      var row = el("div", "st-row"); row.setAttribute("data-prio", String(pr[0]));
+      var nm = el("div", "st-rn"); nm.appendChild(el("span", "st-pm p" + pr[0], pr[2])); nm.appendChild(el("span", null, pr[1])); row.appendChild(nm);
+      row.appendChild(el("div", "st-rc", v.c + " done · " + v.t + " to do"));
+      row.appendChild(splitBar(v.c, v.t));
+      pc.appendChild(row);
+    });
+    panel.appendChild(pc);
+
+    wrap.appendChild(panel); root.appendChild(wrap);
+  }
+  function setStatsTab(t, focus) {
+    prefs.statsTab = t; savePrefs(); render();
+    if (focus) { var b = $("stTab-" + t); if (b) b.focus(); }
+  }
+
   /* ---------- render ---------- */
   function render() {
     renderControls(); renderHeader();
     var root = $("dayview"); root.textContent = "";
-    if (view === "day") renderDay(root); else if (view === "week") renderWeek(root); else renderMonth(root);
+    if (view === "day") renderDay(root); else if (view === "week") renderWeek(root); else if (view === "stats") renderStats(root); else renderMonth(root);
     renderSheet();
   }
 
   /* ---------- navigation (by the unit of the current view) ---------- */
   function step(dir) {
+    if (view === "stats") return viewIso;
     if (view === "day") return addDays(viewIso, dir);
     if (view === "week") return addDays(viewIso, 7 * dir);
     return addMonths(viewIso, dir);
@@ -1522,6 +1913,7 @@
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (e.target && e.target.isContentEditable)) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (tagsOpen) { if (e.key === "Escape") { tagsOpen = false; tagEdit = null; renderSheet(); } return; }
+    if (view === "stats") return;
     if (e.key === "ArrowLeft") { e.preventDefault(); goTo(step(-1), -1); }
     else if (e.key === "ArrowRight") { e.preventDefault(); goTo(step(1), 1); }
   });
@@ -1537,6 +1929,7 @@
     }, { passive: true });
     area.addEventListener("touchend", function (e) {
       if (!tracking) return; tracking = false;
+      if (view === "stats") return;
       var t = e.changedTouches[0];
       var dx = t.clientX - sx, dy = t.clientY - sy;
       if (Math.abs(dx) < 50) return;

@@ -13,6 +13,6 @@ a white-and-blue saltire and small stars.
 licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
 
 ## Completion sound
-The Viking war-cry clip played when a quest or side quest is completed ("For Russ and the Allfather!")
-was generated for this app from Microsoft Edge neural text-to-speech (en-US-GuyNeural), pitched down,
-with a synthesised war horn, shield thump and drum. No sampled third-party audio is used.
+The Viking battle-cry clip played when a quest or side quest is completed ("For Russ and the Allfather!")
+uses a custom recorded vocal, mixed with a synthesised war horn, shield thump, drum and hall reverb.
+No sampled third-party audio is used.
